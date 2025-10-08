@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adham Tamer | Student CV</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    .cv-container {
+      background: rgba(255,255,255,0.97);
+      border-radius: 18px;
+      max-width: 650px;
+      margin: 48px auto;
+      box-shadow: 0 6px 30px rgba(50,50,100,0.18);
+      padding: 32px 40px 24px 40px;
+    }
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #2575fc;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #6a11cb;
+      font-weight: 500;
+      margin-bottom: 18px;
+      margin-top: 0;
+    }
+    .contact-info {
+      margin-bottom: 18px;
+    }
+    .contact-info span {
+      display: inline-block;
+      margin-right: 14px;
+      font-weight: 400;
+      color: #666;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      color: #2575fc;
+      margin-top: 40px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    ul.projects-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.projects-list li {
+      background: #eaf1fa;
+      margin-bottom: 15px;
+      padding: 14px 15px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(38,100,250,0.05);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    ul.projects-list li.active,
+    ul.projects-list li:hover {
+      background: #d1ecfd;
+    }
+    .project-details {
+      background: #fafaff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(20,24,31,0.07);
+      padding: 15px 16px;
+      margin-top: 10px;
+      display: none;
+      color: #333;
+      font-size: 1rem;
+      animation: fadein 0.7s;
+    }
+    @keyframes fadein {
+      from { opacity:0; }
+      to { opacity:1; }
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .skill-pill {
+      background: #6a11cb;
+      color: #fff;
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-container">
+    <h1>Adham Tamer</h1>
+    <h2>Grade 8 Student | AMS School, Benha</h2>
+    <div class="contact-info">
+      <span>📱 01228122179</span>
+      <span>📍 Benha</span>
+      <span>📧 adham.tamer@email.com</span>
+    </div>
+
+    <div class="section-title">Programming Skills</div>
+    <div class="skills">
+      <div class="skill-pill">Python</div>
+      <div class="skill-pill">HTML</div>
+      <div class="skill-pill">CSS</div>
+      <div class="skill-pill">Flask</div>
+      <div class="skill-pill">Databases</div>
+    </div>
+
+    <div class="section-title">Fake Projects</div>
+    <ul class="projects-list" id="projects-list">
+      <li onclick="showProject(0)">School Buddy App</li>
+      <li onclick="showProject(1)">AMS Library System</li>
+      <li onclick="showProject(2)">QuizMaster Website</li>
+      <li onclick="showProject(3)">Benha Weather Dashboard</li>
+      <li onclick="showProject(4)">Student Portfolio Builder</li>
+    </ul>
+    <div id="project-detail-0" class="project-details">
+      A Flask-based app for helping students organize homework and track grades. Includes login functionality and a chat feature for team collaboration.
+    </div>
+    <div id="project-detail-1" class="project-details">
+      Created a system for managing AMS school library books using Python. Teachers can add/remove books, and students track which books were borrowed online.
+    </div>
+    <div id="project-detail-2" class="project-details">
+      Designed and coded an interactive quiz website with HTML, CSS, and JavaScript. Features leaderboards, timed quizzes, and uploadable student results.
+    </div>
+    <div id="project-detail-3" class="project-details">
+      Developed a dashboard using Flask and a free weather API to display Benha weather conditions and local forecasts for students and teachers.
+    </div>
+    <div id="project-detail-4" class="project-details">
+      Built a customizable web-based CV generator for AMS students, letting them create, edit, and export personal resumes easily.
+    </div>
+
+    <div class="section-title">About Me</div>
+    <p style="line-height:1.6;">
+      Passionate about technology and programming.<br>
+      Started learning Python, HTML and CSS last year, now exploring Flask and databases.<br>
+      My dream is to build tools that help other students learn and organize their lives better!
+    </p>
+  </div>
+  <script>
+    let activeIndex = -1;
+    function showProject(idx) {
+      // Hide visible details if open
+      for (let i = 0; i < 5; i++) {
+        document.getElementById('project-detail-' + i).style.display = 'none';
+        document.querySelectorAll('.projects-list li')[i].classList.remove('active');
+      }
+      // Show current selection
+      document.getElementById('project-detail-' + idx).style.display = 'block';
+      document.querySelectorAll('.projects-list li')[idx].classList.add('active');
+      activeIndex = idx;
+    }
+    // Optionally show first project automatically on load
+    showProject(0);
+  </script>
+</body>
+</html>
